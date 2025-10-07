@@ -39,6 +39,10 @@ Once your website is ready to be made public, run `hugo` in the terminal from th
 
 With GitHub Desktop, commit the changes and push them to the website repository on GitHub. Then, [GitHub Actions](https://github.com/pmichaillat/hugo-website/actions/workflows/hugo.yml) build the website and deploy it to [GitHub Pages](https://github.com/pmichaillat/hugo-website/deployments/github-pages).
 
+GitHub Pages workflow
+
+This repository includes a GitHub Actions workflow at `.github/workflows/deploy.yml` that builds the Hugo site and publishes the generated `public/` directory to GitHub Pages. The workflow runs on pushes to the `main` branch and can also be triggered manually from the Actions tab (via `workflow_dispatch`). It uses `hugo --minify` to build the site and the official Pages upload action to publish the artifacts. If you want to trigger a manual deploy, go to the repository's Actions tab, choose "Build and deploy Hugo site to GitHub Pages", and click "Run workflow".
+
 ## Performance
 
 Despite the modifications to the PaperMod theme, the website continues to perform well on mobile and desktop devices. Here is an overview of the mobile performance from [PageSpeed Insights](https://pagespeed.web.dev/):
